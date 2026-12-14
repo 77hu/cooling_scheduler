@@ -4,6 +4,7 @@
 
 # ============================================================================
 import datetime
+import os
 import numpy as np
 
 CN_TZ = datetime.timezone(datetime.timedelta(hours=8))
@@ -49,11 +50,11 @@ def get_wall_U(insulation_option):
 
 DB_CONFIG = {
     "timezone":    "Asia/Shanghai",
-    "ts_host":     "47.107.118.226",
-    "ts_port":     5432,
-    "ts_user":     "FrankS",
-    "ts_password": "Yuanji!!",
-    "ts_dbname":   "energy",
+    "ts_host":     os.getenv("TS_HOST", "localhost"),
+    "ts_port":     int(os.getenv("TS_PORT", "5432")),
+    "ts_user":     os.getenv("TS_USER", ""),
+    "ts_password": os.getenv("TS_PASSWORD", ""),
+    "ts_dbname":   os.getenv("TS_DBNAME", "energy"),
     "measurement": "electricity_price_v3",
 }
 

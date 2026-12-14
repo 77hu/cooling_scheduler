@@ -118,14 +118,14 @@ QWEN_API_CONFIG = {
     "model": "qwen-vl-max"  # 视觉模型
 }
 
-# TimescaleDB 数据库配置
+# TimescaleDB 数据库配置（凭证从环境变量读取，勿硬编码）
 DB_CONFIG = {
     "timezone":    "Asia/Shanghai",
-    "ts_host":     "47.107.118.226",
-    "ts_port":     5432,
-    "ts_user":     "FrankS",
-    "ts_password": "Yuanji!!",
-    "ts_dbname":   "energy",
+    "ts_host":     os.getenv("TS_HOST", "localhost"),
+    "ts_port":     int(os.getenv("TS_PORT", "5432")),
+    "ts_user":     os.getenv("TS_USER", ""),
+    "ts_password": os.getenv("TS_PASSWORD", ""),
+    "ts_dbname":   os.getenv("TS_DBNAME", "energy"),
     "measurement": "electricity_price_v3",   # 清洗后的新表（英文城市名 + peak/valley）
 }
 

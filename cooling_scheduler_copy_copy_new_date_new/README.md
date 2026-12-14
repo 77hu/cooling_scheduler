@@ -304,7 +304,7 @@ P_window[0] = p_info['p_target']                    # 第0格：数据库实测�
 
 | 库 | 表 | 内容 | 采样 |
 |---|---|---|---|
-| **mqtt** (47.107.118.226:5432) | `BMS` | 340 列现场遥测/遥信（温度/功率/SoC/压力/流量/状态位） | ~6-8s/条 |
+| **mqtt** ($TS_HOST:5432) | `BMS` | 340 列现场遥测/遥信（温度/功率/SoC/压力/流量/状态位） | ~6-8s/条 |
 | mqtt | Fan_1/2、Photovoltaic、Statistic、Electric_Meter_* 等 11 张分表 | 风机/光伏/电表等 | — |
 | **energy** | `electricity_price_v3` | 逐日谷/峰电价对（power_price.py 爬虫维护） | 日级 |
 | energy | `weather_data` | Open-Meteo 历史天气落地（Weather_data 类维护） | 日级 |

@@ -10,13 +10,17 @@
 运行:  python test_real_power.py
 """
 import datetime
+import os
 import psycopg2
 import pandas as pd
 
 CN_TZ = datetime.timezone(datetime.timedelta(hours=8))
 
-DB_CFG = dict(host='47.107.118.226', port=5432, dbname='mqtt',
-              user='FrankS', password='Yuanji!!')
+DB_CFG = dict(host=os.getenv('TS_HOST', 'localhost'),
+              port=int(os.getenv('TS_PORT', '5432')),
+              dbname='mqtt',
+              user=os.getenv('TS_USER', ''),
+              password=os.getenv('TS_PASSWORD', ''))
 
 TABLE = 'BMS'
 POWER_COLS = [
